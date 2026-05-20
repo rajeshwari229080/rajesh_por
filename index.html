@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vCard - Personal Portfolio</title>
+
+  <!--
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Sleek Custom Certificates Detail Styling */
+    .cert-details {
+      margin-top: 15px;
+      padding: 10px;
+      background: var(--bg-gradient-jet);
+      border: 1px solid var(--jet);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .cert-details[open] {
+      background: var(--onyx);
+      border-color: var(--orange-yellow-crayola);
+    }
+    .cert-details summary {
+      font-weight: 500;
+      color: var(--orange-yellow-crayola);
+      font-size: 14px;
+      outline: none;
+      user-select: none;
+    }
+    .cert-sublist {
+      margin-top: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-left: 15px;
+      list-style-type: square;
+    }
+    .cert-sublist li {
+      font-size: 13px;
+      color: var(--light-gray);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--jet);
+      cursor: default;
+    }
+    .cert-sublist li a {
+      color: var(--orange-yellow-crayola);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-block;
+      width: 100%;
+    }
+    .cert-sublist li a:hover {
+      color: var(--white);
+      transform: translateX(3px);
+    }
+    /* Scrollbar style for certificates */
+    .cert-sublist::-webkit-scrollbar {
+      width: 5px;
+    }
+    .cert-sublist::-webkit-scrollbar-track {
+      background: var(--onyx);
+      border-radius: 10px;
+    }
+    .cert-sublist::-webkit-scrollbar-thumb {
+      background: var(--orange-yellow-crayola);
+      border-radius: 10px;
+    }
+    /* Filtering display rules for Certificates */
+    .blog-post-item {
+      display: none !important;
+    }
+    .blog-post-item.active {
+      display: list-item !important;
+    }
+    /* Action link button style for direct PDF/image viewing */
+    .view-cert-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 15px;
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid var(--orange-yellow-crayola);
+      color: var(--orange-yellow-crayola);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .view-cert-btn:hover {
+      background: var(--orange-yellow-crayola);
+      color: var(--smoky-black);
+    }
+    .blog-content-box {
+      background: var(--bg-gradient-rich-black-fogra-29);
+      border: 1px solid var(--jet);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-1);
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .blog-content-box:hover {
+      border-color: var(--orange-yellow-crayola);
+    }
+    
+    /* Premium Certificate Image Inline Display */
+    .cert-img-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .cert-img-wrapper {
+      background: var(--onyx);
+      border: 1px solid var(--jet);
+      border-radius: 12px;
+      padding: 10px;
+      flex: 1 1 calc(50% - 10px);
+      min-width: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .cert-img-wrapper:hover {
+      border-color: var(--orange-yellow-crayola);
+      transform: translateY(-2px);
+    }
+    .cert-img-element {
+      max-width: 100%;
+      height: 120px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--jet);
+      background: #111;
+      transition: all 0.3s ease;
+    }
+    .cert-img-wrapper:hover .cert-img-element {
+      transform: scale(1.02);
+    }
+    .cert-img-label {
+      font-size: 11px;
+      color: var(--light-gray);
+      margin-top: 8px;
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    /* Certificate Details Dropdown Alignment Fixes */
+    .cert-details {
+      margin-top: 15px;
+      background: var(--onyx);
+      border: 1px solid var(--jet);
+      border-radius: 8px;
+      padding: 12px 15px;
+    }
+    .cert-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--white-1);
+      outline: none;
+      list-style-position: inside;
+      transition: color 0.3s ease;
+    }
+    .cert-details summary:hover {
+      color: var(--orange-yellow-crayola);
+    }
+    .cert-sublist {
+      margin-top: 12px;
+      padding-left: 25px;
+      list-style-type: disc;
+    }
+    .cert-sublist li {
+      margin-bottom: 8px;
+      color: var(--light-gray);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .cert-sublist li a {
+      color: var(--light-gray);
+      transition: color 0.3s ease;
+    }
+    .cert-sublist li a:hover {
+      color: var(--orange-yellow-crayola);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    - #MAIN
+  -->
+
+  <main>
+
+    <!--
+      - #SIDEBAR
+    -->
+
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box">
+          <img src="R%20photo.jpg" alt="Rajeshwari M" width="80">
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="Rajeshwari M">Rajeshwari M</h1>
+           <p class="title">Embedded Systems & IoT Engineer</p>
+           <!-- Updated LinkedIn Link -->
+<ul class="social-list">
+  <li class="social-item">
+     <a href="https://www.linkedin.com/in/maheswari-m-621249358" class="social-link">
+      <ion-icon name="logo-linkedin"></ion-icon>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>Show Contacts</span>
+
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+
+            <a href="mailto:susilaravi2203@gmail.com" class="contact-link">susilaravi2203@gmail.com</a>
+            
+
+
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Phone</p>
+
+              <a href="tel:+919443962198" class="contact-link">+91 9443962198</a>
+
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="calendar-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Birthday</p>
+
+              <time datetime="2005-04-26">2005-04-26 </time>
+
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+
+              <address>Tamil Nadu, India</address>
+            </div>
+
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+
+          <li class="social-item">
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+
+
+
+    <!--
+      - #main-content
+    -->
+
+    <div class="main-content">
+
+      <!--
+        - #NAVBAR
+      -->
+
+      <nav class="navbar">
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <button class="navbar-link  active" data-nav-link>About</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Resume</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Portfolio</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Certificates</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Contact</button>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+
+
+
+      <!--
+        - #ABOUT
+      -->
+
+      <article class="about  active" data-page="about">
+
+        <header>
+          <h2 class="h2 article-title">About me</h2>
+        </header>
+
+        <section class="about-text">
+         <p>Results-driven ECE graduate with strong skills in electronics, communication systems, and embedded programming, along with a solid foundation in C and problem-solving. Experienced in IoT, microcontrollers, and MATLAB simulations, focused on building efficient, real-world hardware–software solutions.</p>
+      
+         
+
+        </section>
+
+
+        <!--
+          - service
+        -->
+
+        <section class="service">
+
+          <h3 class="h3 service-title">What i'm doing</h3>
+
+          <ul class="service-list">
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-design.svg" alt="design icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Embedded Systems</h4>
+
+                <p class="service-item-text">
+                  Designing efficient microcontroller applications using Arduino and Embedded C.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Circuit Design</h4>
+
+                <p class="service-item-text">
+                  Building and testing circuits using Proteus and Multisim for signal analysis.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">IoT Development</h4>
+
+                <p class="service-item-text">
+                 Developing sensor-based control systems and automation logic.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Troubleshooting</h4>
+
+                <p class="service-item-text">
+                  Identifying and resolving hardware and software issues to improve reliability.
+                </p>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </section>
+
+
+        <!--
+          - testimonials
+        -->
+
+        <section class="testimonials">
+
+          <h3 class="h3 testimonials-title">Testimonials</h3>
+
+          <ul class="testimonials-list has-scrollbar">
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Priya Raman</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                   Working with Maheswari was a great experience. She delivered a highly responsive and modern website ahead of schedule and exceeded our expectations in every aspect.
+                   </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-2.png" alt="Jessica miller" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Arun Dev</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    Maheswari is a skilled developer who brought a lot of creative energy to our project. The results were exceptional and I would gladly recommend her to anyone in need of quality web development.
+                     </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-3.png" alt="Emily evans" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Sneha Kapoor</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                   Maheswari's ability to understand our requirements and turn them into a clean, efficient web application is outstanding. She was very communicative and professional throughout the project.
+                    </p>
+                </div>
+
+              </div>
+            </li>
+
+           
+
+          </ul>
+
+        </section>
+
+
+        <!--
+          - testimonials modal
+        -->
+
+        <div class="modal-container" data-modal-container>
+
+          <div class="overlay" data-overlay></div>
+
+          <section class="testimonials-modal">
+
+            <button class="modal-close-btn" data-modal-close-btn>
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+            <div class="modal-img-wrapper">
+              <figure class="modal-avatar-box">
+                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
+              </figure>
+
+              <img src="./assets/images/icon-quote.svg" alt="quote icon">
+            </div>
+
+            <div class="modal-content">
+
+              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
+
+              <time datetime="2021-06-14">14 June, 2021</time>
+
+              <div data-modal-text>
+                <p>
+                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
+                  lot of experience
+                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
+                  consectetur adipiscing
+                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
+                </p>
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+
+        <!--
+          - clients
+        -->
+
+        <section class="clients">
+
+          <h3 class="h3 clients-title">Clients</h3>
+
+          <ul class="clients-list has-scrollbar">
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/logo-1-color.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/logo-2-color.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/logo-3-color.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/logo-4-color.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/logo-5-color.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/logo-6-color.png" alt="client logo">
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #RESUME
+      -->
+
+      <article class="resume" data-page="resume">
+
+        <header>
+          <h2 class="h2 article-title">Resume</h2>
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Education</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">B.E in Electrical & Communication Engineering - Anna University, Thiruchirappali</h4>
+              <span>2025 — 2029</span>
+              <p class="timeline-text">CGPA: 9.0</p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Experience</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Technical Intern</h4>
+              <span>Jul 2026 – Nov 2026</span>
+              <p class="timeline-text">Developed automation logic with Embedded C for sensor-based control systems.</p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Electronics Intern</h4>
+              <span>Dec 2026 – May 2026</span>
+              <p class="timeline-text">Built circuits using Proteus, assisting in signal analysis and troubleshooting.</p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Embedded Systems Intern</h4>
+              <span>Nov 2025 – Mar 2026</span>
+              <p class="timeline-text">Designed microcontroller applications using Arduino, improving system reliability by 20%.</p>
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="skill">
+
+          <h3 class="h3 skills-title">My skills</h3>
+
+          <ul class="skills-list content-card">
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Electronics & Communication Systems</h5>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 90%;"></div>
+              </div>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+               <h5 class="h5">Embedded Systems & IoT Development</h5>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 85%;"></div>
+              </div>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Programming (C, Embedded C, MATLAB, Python)</h5>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 80%;"></div>
+              </div>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Circuit Design, Simulation & Testing</h5>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 85%;"></div>
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+        <!-- Certifications Section -->
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="ribbon-outline"></ion-icon>
+            </div>
+            <h3 class="h3">Certifications</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Embedded Systems Design</h4>
+              <p class="timeline-text">Jan 2026 - Aug 2026</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">IoT Application Development</h4>
+              <p class="timeline-text">Mar 2026</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="trophy-outline"></ion-icon>
+            </div>
+            <h3 class="h3">Achievements & Honors</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Best Team Leader Award</h4>
+              <p class="timeline-text">Awarded for organizing and leading inter-collegiate technical symposia and academic events.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Professional Typing Certification</h4>
+              <p class="timeline-text">Certified in both Higher and Lower English Typing courses.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Inter-Collegiate Symposium Participant</h4>
+              <p class="timeline-text">Collaborated in rapid software and presentation challenges, showcasing teamwork and technical pitching capabilities.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="person-outline"></ion-icon>
+            </div>
+            <h3 class="h3">Soft Skills</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Analytical Problem-Solving</h4>
+              <p class="timeline-text">Ability to analyze complex problems and develop efficient hardware-software solutions.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Team Collaboration</h4>
+              <p class="timeline-text">Effective communication and strong teamwork skills to drive project success.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Adaptability & Continuous Learning</h4>
+              <p class="timeline-text">Eagerness to learn new technologies and adapt to evolving engineering environments.</p>
+            </li>
+          </ol>
+        </section>
+
+
+      </article>
+
+
+
+
+
+      <!--
+        - #PORTFOLIO
+      -->
+
+      <article class="portfolio" data-page="portfolio">
+
+        <header>
+          <h2 class="h2 article-title">Portfolio</h2>
+        </header>
+
+        <section class="projects">
+
+          <ul class="filter-list">
+
+            <li class="filter-item">
+              <button class="active" data-filter-btn>All</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Web design</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Applications</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Web development</button>
+            </li>
+
+          </ul>
+
+          <div class="filter-select-box">
+
+            <button class="filter-select" data-select>
+
+              <div class="select-value" data-selecct-value>Select category</div>
+
+              <div class="select-icon">
+                <ion-icon name="chevron-down"></ion-icon>
+              </div>
+
+            </button>
+
+            <ul class="select-list">
+
+              <li class="select-item">
+                <button data-select-item>All</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Web design</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Applications</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Web development</button>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <ul class="project-list">
+
+            <!-- PROJECT 1 -->
+            <li class="project-item active" data-filter-item data-category="applications">
+              <a href="#">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/project-1.jpg" alt="Sensor Control System" loading="lazy">
+                </figure>
+                <h3 class="project-title">Sensor-Based Control System</h3>
+                <p class="project-category" style="color: var(--orange-yellow-crayola); font-weight: 500;">Embedded C</p>
+                <p style="font-size: 13.5px; color: var(--light-gray); margin-top: 8px; line-height: 1.5;">
+                  Developed automation logic with Embedded C for real-time sensor-based control systems, enhancing operational efficiency.
+                </p>
+              </a>
+            </li>
+
+            <!-- PROJECT 2 -->
+            <li class="project-item active" data-filter-item data-category="web design">
+              <a href="#">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/project-2.png" alt="Signal Analysis Circuit" loading="lazy">
+                </figure>
+                <h3 class="project-title">Signal Analysis Circuit</h3>
+                <p class="project-category" style="color: var(--orange-yellow-crayola); font-weight: 500;">Proteus, Electronics</p>
+                <p style="font-size: 13.5px; color: var(--light-gray); margin-top: 8px; line-height: 1.5;">
+                  Built and simulated circuits using Proteus, assisting in signal analysis, testing, and troubleshooting of hardware components.
+                </p>
+              </a>
+            </li>
+
+            <!-- PROJECT 3 -->
+            <li class="project-item active" data-filter-item data-category="web development">
+              <a href="#">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/project-3.jpg" alt="Arduino Microcontroller" loading="lazy">
+                </figure>
+                <h3 class="project-title">Arduino Microcontroller App</h3>
+                <p class="project-category" style="color: var(--orange-yellow-crayola); font-weight: 500;">Arduino, IoT</p>
+                <p style="font-size: 13.5px; color: var(--light-gray); margin-top: 8px; line-height: 1.5;">
+                  Designed microcontroller applications using Arduino for IoT development, successfully improving system reliability by 20%.
+                </p>
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #BLOG
+      -->
+
+      <article class="blog" data-page="certificates">
+
+        <header>
+          <h2 class="h2 article-title">Certificates</h2>
+        </header>
+
+        
+
+        <section class="blog-posts">
+
+          <ul class="filter-list">
+            <li class="filter-item">
+              <button class="active" data-cert-filter-btn>All</button>
+            </li>
+            <li class="filter-item">
+              <button data-cert-filter-btn>Internship</button>
+            </li>
+            <li class="filter-item">
+              <button data-cert-filter-btn>Online Course</button>
+            </li>
+            <li class="filter-item">
+              <button data-cert-filter-btn>Extra</button>
+            </li>
+          </ul>
+
+          <ul class="blog-posts-list">
+
+            <!-- CERTIFICATIONS -->
+            <li class="blog-post-item active" data-cert-filter-item data-category="online course">
+              <div class="blog-content-box">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">Specializations</p>
+                    <span class="dot"></span>
+                    <p class="blog-category">Electronics</p>
+                  </div>
+                  <h3 class="h3 blog-item-title">Embedded & IoT Certifications</h3>
+                  <p class="blog-text">
+                    Core technical certifications in designing reliable embedded systems and intelligent IoT applications.
+                  </p>
+
+                  <details class="cert-details" open>
+                    <summary>View Credentials</summary>
+                    <ul class="cert-sublist">
+                      <li>Embedded Systems Design (Jan 2026 - Aug 2026)</li>
+                      <li>IoT Application Development (Mar 2026)</li>
+                      <li><a href="cer course/HCL%20GUVI%20Certification%20-%20s73N7VS1746a75M330.png" target="_blank">HCL GUVI Algorithmic Coding Certification</a></li>
+                    </ul>
+                  </details>
+
+                  <div class="cert-img-gallery" style="margin-top: 15px;">
+                    <a href="cer course/HCL%20GUVI%20Certification%20-%20s73N7VS1746a75M330.png" target="_blank" class="cert-img-wrapper" style="flex: 1 1 100%; display: block; text-align: center; background: rgba(253, 191, 70, 0.05); padding: 10px; border-radius: 12px; border: 1px dashed var(--orange-yellow-crayola);">
+                      <img src="cer course/HCL%20GUVI%20Certification%20-%20s73N7VS1746a75M330.png" alt="GUVI HCL Algorithmic Coding" class="cert-img-element" style="max-height: 160px; border-radius: 8px; margin: 0 auto;">
+                      <span class="cert-img-label" style="display: block; margin-top: 8px; font-size: 13px; font-weight: 500; color: var(--orange-yellow-crayola);">📸 View Full Certificate</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #CONTACT
+      -->
+
+      <article class="contact" data-page="contact">
+
+        <header>
+          <h2 class="h2 article-title">Contact</h2>
+        </header>
+
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <iframe
+             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.3113951684396!2d79.31798637416895!3d10.423043789733526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baaeec11b9c5e2f%3A0xd8c2e7701f2bdf7e!2sPattukkottai%2C%20Tamil%20Nadu%20614301!5e0!3m2!1sen!2sin!4v1719834000000!5m2!1sen!2sin"
+     width="400" height="300" loading="lazy"></iframe>
+          </figure>
+        </section>
+
+        <section class="contact-form">
+
+          <h3 class="h3 form-title">Contact Form</h3>
+
+          <form action="#" class="form" data-form>
+
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+
+              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+            </div>
+
+            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Send Message</span>
+            </button>
+
+          </form>
+
+        </section>
+
+      </article>
+
+    </div>
+
+  </main>
+
+
+
+
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
