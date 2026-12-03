@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --bg-graphite: #070b12;
+  --bg-navy: #0c1322;
+  --bg-surface: #111b2e;
+  --bg-elevated: #16233b;
+  --border-subtle: rgba(56, 189, 248, 0.14);
+  --border-active: rgba(34, 211, 238, 0.45);
+  --cyan-electric: #22d3ee;
+  --green-signal: #10b981;
+  --amber-telemetry: #f59e0b;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #94a3b8;
+  --ink-muted: #64748b;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-graphite);
+  color: var(--ink-primary);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.lab-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(34, 211, 238, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+}
+
+.lab-panel {
+  background: linear-gradient(160deg, rgba(17, 27, 46, 0.92), rgba(10, 16, 29, 0.94));
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(148, 163, 184, 0.06);
+}
+
+.lab-panel-active {
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.16), 0 20px 50px -20px rgba(34, 211, 238, 0.16);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

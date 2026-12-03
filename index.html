@@ -1,195 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rajeshwari M — Embedded Systems, IoT &amp; Python Lab</title>
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
-</head>
-<body>
-  <div id="aria-live-region" class="sr-only" aria-live="polite"></div>
-
-  <div class="lab-shell">
-    <!-- Left Persistent Engineer ID Dock (Collapses cleanly on mobile) -->
-    <aside class="id-dock" aria-label="Engineer ID and Navigation">
-      <div class="id-card">
-        <div class="id-photo-wrap">
-          <img
-            src="./R photo.jpg"
-            alt="Rajeshwari M portrait"
-            class="id-photo"
-            onerror="this.closest('.id-photo-wrap').classList.add('img-missing')"
-          />
-          <div class="id-fallback" aria-hidden="true">RM</div>
-          <span class="status-led"><i aria-hidden="true"></i> ECE · ONLINE</span>
-        </div>
-        <div class="id-meta">
-          <strong>Rajeshwari M</strong>
-          <span class="id-role">B.E. ECE · Embedded &amp; Python</span>
-          <span id="freq-badge" class="freq-badge">SIM SIGNAL · 3.0 Hz</span>
-        </div>
-      </div>
-
-      <nav class="dock-nav" aria-label="Lab Section Navigation">
-        <a href="#workbench" class="active" data-sec="workbench">01 // Workbench</a>
-        <a href="#experience" data-sec="experience">02 // Training</a>
-        <a href="#projects" data-sec="projects">03 // Schematics</a>
-        <a href="#credentials" data-sec="credentials">04 // Calibration (22)</a>
-        <a href="#contact" data-sec="contact">05 // Channel</a>
-      </nav>
-
-      <a href="./RW resume.pdf" target="_blank" rel="noopener" class="spec-sheet-btn">
-        Open RW Resume (PDF) ↗
-      </a>
-    </aside>
-
-    <!-- Main Blueprint Workbench -->
-    <main class="workbench">
-      <section id="workbench" class="hero-workbench">
-        <div class="hero-panel schematic-frame">
-          <p class="sys-tag">ANNA UNIVERSITY · B.E. ECE · EMBEDDED + FULL-STACK</p>
-          <h1>Hardware Precision Meets Full-Stack Intelligence.</h1>
-          <p class="hero-desc">
-            Electronics &amp; Communication Engineering graduate bridging microcontroller firmware, IoT sensor networks, Python Full-Stack development, and Power BI data analytics.
-          </p>
-
-          <div class="stat-strip">
-            <div class="stat-box"><strong>B.E. ECE</strong><span>Anna University</span></div>
-            <div class="stat-box"><strong>16</strong><span>Internship Files</span></div>
-            <div class="stat-box"><strong>22</strong><span>Verified Records</span></div>
-          </div>
-
-          <div class="hero-cta">
-            <a href="./RW resume.pdf" target="_blank" rel="noopener" class="btn-copper">Download Spec Sheet (PDF)</a>
-            <a href="#projects" class="btn-outline">Inspect Builds</a>
-          </div>
-        </div>
-
-        <div class="pcb-panel schematic-frame" aria-label="Interactive 3D PCB and Oscilloscope">
-          <div class="panel-topbar">
-            <span>LAB UNIT // 3D PCB &amp; OSCILLOSCOPE</span>
-            <span class="osc-status">GLSL LIVE TRACE</span>
-          </div>
-          <div class="pcb-canvas-wrap">
-            <canvas id="pcb-canvas" role="img" aria-label="Interactive 3D PCB circuit board with live simulated oscilloscope shader"></canvas>
-            <div id="webgl-fallback" class="webgl-fallback">
-              <div>
-                <strong>3D Hardware View Unavailable</strong>
-                <p>Select a hardware pin below to inspect Rajeshwari's engineering capabilities.</p>
-              </div>
-            </div>
-          </div>
-          <div class="pin-controls" role="group" aria-label="Hardware Pin Selectors">
-            <button type="button" class="pin-btn active" data-pin="embedded" aria-pressed="true">PIN 01 · Embedded &amp; ECE</button>
-            <button type="button" class="pin-btn" data-pin="iot" aria-pressed="false">PIN 02 · IoT &amp; Sensors</button>
-            <button type="button" class="pin-btn" data-pin="python" aria-pressed="false">PIN 03 · Python Full-Stack</button>
-            <button type="button" class="pin-btn" data-pin="analytics" aria-pressed="false">PIN 04 · Data &amp; ML</button>
-          </div>
-          <div id="scope-readout" class="scope-readout">Click a 3D copper pin header or selector to modulate the simulated oscilloscope signal.</div>
-        </div>
-      </section>
-
-      <section id="experience">
-        <h2 class="section-title">Experience &amp; Training <span>// VERIFIED INTERNSHIPS</span></h2>
-        <div class="bento-grid">
-          <article class="bento-tile span-2" data-pin="analytics">
-            <div class="tile-kicker">DATHEON · DATA &amp; AUTOMATION</div>
-            <h3>Python for Data Engineering &amp; Power BI Internships</h3>
-            <p>Offer letters &amp; hands-on training across Python data automation pipelines, Data Analytics, and Power BI executive dashboarding.</p>
-          </article>
-          <article class="bento-tile" data-pin="iot">
-            <div class="tile-kicker">EWB-INT-2026-9223</div>
-            <h3>EWB Engineering Intern</h3>
-            <p>Applied engineering workflows, cross-functional collaboration, and real-world system implementation.</p>
-          </article>
-          <article class="bento-tile" data-pin="python">
-            <div class="tile-kicker">JUNE 2026 COHORT</div>
-            <h3>Python Full-Stack Intern</h3>
-            <p>Backend &amp; frontend web application engineering alongside Novitech Full-Stack &amp; AI certifications.</p>
-          </article>
-          <article class="bento-tile span-2" data-pin="embedded">
-            <div class="tile-kicker">CORE ECE · ANNA UNIVERSITY</div>
-            <h3>Embedded Systems &amp; Electronics Internships</h3>
-            <ul class="tile-list">
-              <li>Microcontroller programming, circuit troubleshooting, and sensor integration.</li>
-              <li>Best Team Leader Award, Professional Typing Certification &amp; Inter-Collegiate Symposiums.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="projects">
-        <h2 class="section-title">Hardware &amp; Software Builds <span>// CLICK TO INSPECT SCHEMATIC</span></h2>
-        <div class="bento-grid">
-          <article class="bento-tile clickable-tile" data-pin="iot" data-build="sensor" tabindex="0" role="button">
-            <div class="tile-kicker">IOT · AUTOMATION</div>
-            <h3>Sensor-Based Control System</h3>
-            <p>Closed-loop sensor acquisition and actuator control engineered for reliable threshold response.</p>
-            <span class="tile-inspect">Open Schematic Spec →</span>
-          </article>
-          <article class="bento-tile clickable-tile" data-pin="embedded" data-build="signal" tabindex="0" role="button">
-            <div class="tile-kicker">ANALOG &amp; DIGITAL ECE</div>
-            <h3>Signal Analysis Circuit</h3>
-            <p>Precision conditioning and waveform diagnostics for clean signal integrity.</p>
-            <span class="tile-inspect">Open Schematic Spec →</span>
-          </article>
-          <article class="bento-tile clickable-tile" data-pin="embedded" data-build="arduino" tabindex="0" role="button">
-            <div class="tile-kicker">MICROCONTROLLER</div>
-            <h3>Arduino Microcontroller App</h3>
-            <p>Firmware-driven peripheral control with real-time serial monitoring and fault handling.</p>
-            <span class="tile-inspect">Open Schematic Spec →</span>
-          </article>
-        </div>
-      </section>
-
-      <section id="credentials">
-        <div class="vault-head">
-          <h2 class="section-title">Calibration &amp; Credential Vault <span id="cred-count">// 22 VERIFIED FILES</span></h2>
-          <div class="vault-bar">
-            <input id="cred-search" type="search" placeholder="Search Datheon, EWB, HCL GUVI, Python, ML..." aria-label="Search credentials" />
-            <button type="button" class="chip active" data-cat="all">All (22)</button>
-            <button type="button" class="chip" data-cat="Internship">Internship (16)</button>
-            <button type="button" class="chip" data-cat="cer course">Courses (6)</button>
-          </div>
-        </div>
-        <div id="cred-grid" class="cred-grid"></div>
-      </section>
-
-      <section id="contact" class="contact-strip schematic-frame">
-        <div>
-          <span class="sys-tag">DIRECT TELEMETRY // OPEN TO WORK</span>
-          <h2>Connect with Rajeshwari M</h2>
-          <p>Embedded Systems · IoT · Python Full-Stack · Data Analytics</p>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:susilaravi2203@gmail.com">susilaravi2203@gmail.com</a>
-          <a href="tel:+919443962198">+91 94439 62198</a>
-          <a href="./RW resume.pdf" target="_blank" rel="noopener">RW resume.pdf ↗</a>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Schematic Detail Modal -->
-  <div id="schematic-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sch-title" hidden>
-    <div class="modal-card schematic-frame">
-      <button type="button" id="sch-close" class="modal-close" aria-label="Close schematic">✕</button>
-      <span id="sch-kicker" class="tile-kicker"></span>
-      <h2 id="sch-title"></h2>
-      <p id="sch-desc"></p>
-      <ul id="sch-specs" class="tile-list"></ul>
-      <div id="sch-tags" class="sch-tags"></div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="./assets/js/credentials-data.js"></script>
-  <script src="./assets/js/scene3d.js"></script>
-  <script src="./assets/js/script.js"></script>
-</body>
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-CORE — Rajeshwari M | Electrical &amp; Computer Engineering 3D Laboratory</title>
+    <meta
+      name="description"
+      content="E-CORE: Interactive 3D Digital Engineering Laboratory & Portfolio of Rajeshwari M (B.E. ECE, Anna University). Embedded systems, IoT, electronics simulation, and Python full-stack intelligence."
+    />
+    <link rel="icon" href="./logo.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#070b12] text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
