@@ -11,6 +11,7 @@ export interface ProfileInfo {
   phone: string;
   githubUrl: string;
   githubHandle: string;
+  linkedinUrl: string;
   linkedinHandle: string;
   resumePath: string;
   photoPath: string;
@@ -33,7 +34,8 @@ export const PROFILE: ProfileInfo = {
   phone: '+91 9443962198',
   githubUrl: 'https://github.com/rajeshwari229080',
   githubHandle: 'rajeshwari229080',
-  linkedinHandle: 'linkedin.com/in/rajeshwari-m',
+  linkedinUrl: 'https://www.linkedin.com/in/rajeshwari2208/',
+  linkedinHandle: 'linkedin.com/in/rajeshwari2208',
   resumePath: './RW resume.pdf',
   photoPath: './R photo.jpg',
   heroTitle: 'I build embedded hardware, test circuits, and write Python.',

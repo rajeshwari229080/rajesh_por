@@ -23,10 +23,10 @@ export function App() {
   }, []);
 
   return (
-    <div className="lab-grid-bg min-h-screen bg-[#0b0f14] text-[#edeae4]">
+    <div className="lab-grid-bg min-h-screen bg-[#faf8f5] text-[#17191c]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#e07a38] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0b0f14]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#c25922] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
@@ -47,8 +47,8 @@ export function App() {
         <ContactSection />
       </main>
 
-      <footer className="border-t border-white/10 bg-[#080b0f] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[#6e7785] sm:flex-row sm:px-6">
+      <footer className="border-t border-[#e5e0d6] bg-[#f2efe9] py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[#4b5058] sm:flex-row sm:px-6">
           <span>{PROFILE.fullName} · {PROFILE.university}</span>
           <span>{PROFILE.location}</span>
         </div>

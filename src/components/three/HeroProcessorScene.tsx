@@ -205,11 +205,11 @@ export function HeroProcessorScene({ reducedMotion }: { reducedMotion: boolean }
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         aria-label="Interactive 3D semiconductor processor and circuit board"
       >
-        <color attach="background" args={['#070b12']} />
-        <ambientLight intensity={0.55} />
-        <directionalLight position={[4, 6, 4]} intensity={1.4} color="#e0f2fe" />
-        <pointLight position={[-3, 2, -2]} intensity={1.8} color="#22d3ee" />
-        <pointLight position={[3, 1.5, 2]} intensity={1.2} color="#10b981" />
+        <color attach="background" args={['#f2efe9']} />
+        <ambientLight intensity={0.95} />
+        <directionalLight position={[4, 6, 4]} intensity={1.8} color="#ffffff" />
+        <pointLight position={[-3, 2, -2]} intensity={1.1} color="#0d9488" />
+        <pointLight position={[3, 1.5, 2]} intensity={0.9} color="#c25922" />
         <Suspense fallback={null}>
           <ProcessorCore reducedMotion={reducedMotion} />
         </Suspense>

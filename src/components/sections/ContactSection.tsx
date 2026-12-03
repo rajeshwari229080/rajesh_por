@@ -69,8 +69,8 @@ export function ContactSection() {
     <section id="contact" className="py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-10 max-w-2xl">
-          <p className="font-mono-tech text-xs text-amber-300">Contact</p>
-          <h2 className="mt-2 font-serif-display text-3xl text-[#edeae4] sm:text-4xl">
+          <p className="font-mono-tech text-xs font-medium text-[#c25922]">Contact</p>
+          <h2 className="mt-2 font-serif-display text-3xl text-[#17191c] sm:text-4xl">
             Let&apos;s connect.
           </h2>
         </div>
@@ -78,38 +78,43 @@ export function ContactSection() {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lab-panel flex flex-col justify-between rounded-xl p-6 lg:col-span-5">
             <div className="space-y-5">
-              <p className="text-sm leading-relaxed text-[#a1a8b3]">
+              <p className="text-sm leading-relaxed text-[#4b5058]">
                 I&apos;m open to ECE, embedded systems, IoT, and Python internships or project collaborations. Feel free to reach out directly.
               </p>
 
               <div className="space-y-2.5 text-sm">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0b0f14] p-3 text-[#edeae4] hover:border-amber-500/50"
+                  className="flex items-center gap-3 rounded-lg border border-[#e5e0d6] bg-[#faf8f5] p-3 text-[#17191c] hover:border-[#c25922]"
                 >
-                  <Mail className="h-4 w-4 text-[#e07a38]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#c25922]" aria-hidden="true" />
                   <span>{PROFILE.email}</span>
                 </a>
                 <a
                   href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0b0f14] p-3 text-[#edeae4] hover:border-amber-500/50"
+                  className="flex items-center gap-3 rounded-lg border border-[#e5e0d6] bg-[#faf8f5] p-3 text-[#17191c] hover:border-[#c25922]"
                 >
-                  <Phone className="h-4 w-4 text-teal-400" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-[#0d9488]" aria-hidden="true" />
                   <span>{PROFILE.phone}</span>
+                </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-lg border border-[#e5e0d6] bg-[#faf8f5] p-3 text-[#17191c] hover:border-[#c25922]"
+                >
+                  <Linkedin className="h-4 w-4 text-[#0d9488]" aria-hidden="true" />
+                  <span>{PROFILE.linkedinHandle}</span>
                 </a>
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0b0f14] p-3 text-[#edeae4] hover:border-amber-500/50"
+                  className="flex items-center gap-3 rounded-lg border border-[#e5e0d6] bg-[#faf8f5] p-3 text-[#17191c] hover:border-[#c25922]"
                 >
-                  <Github className="h-4 w-4 text-[#a1a8b3]" aria-hidden="true" />
+                  <Github className="h-4 w-4 text-[#4b5058]" aria-hidden="true" />
                   <span>github.com/{PROFILE.githubHandle}</span>
                 </a>
-                <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0b0f14] p-3 text-[#a1a8b3]">
-                  <Linkedin className="h-4 w-4 text-[#a1a8b3]" aria-hidden="true" />
-                  <span>LinkedIn: {PROFILE.fullName}</span>
-                </div>
               </div>
             </div>
 
@@ -117,7 +122,7 @@ export function ContactSection() {
               href={PROFILE.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-[#edeae4] hover:border-amber-500/60 hover:text-amber-300"
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg border border-[#cfc8ba] bg-white px-4 py-2.5 text-sm font-semibold text-[#17191c] hover:border-[#c25922] hover:text-[#c25922]"
             >
               <FileDown className="h-4 w-4" aria-hidden="true" />
               Download Resume (PDF)
@@ -131,7 +136,7 @@ export function ContactSection() {
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="contact-name" className="block text-xs font-medium text-[#a1a8b3]">
+                <label htmlFor="contact-name" className="block text-xs font-semibold text-[#4b5058]">
                   Your name
                 </label>
                 <input
@@ -140,13 +145,13 @@ export function ContactSection() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Rajeshwari M"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b0f14] px-3.5 py-2.5 text-sm text-[#edeae4] placeholder:text-[#6e7785] focus:border-amber-400 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[#cfc8ba] bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#17191c] placeholder:text-[#767b84] focus:border-[#c25922] focus:outline-none"
                 />
-                {errors.name && <p className="mt-1 text-xs text-amber-400">{errors.name}</p>}
+                {errors.name && <p className="mt-1 text-xs text-[#c25922]">{errors.name}</p>}
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block text-xs font-medium text-[#a1a8b3]">
+                <label htmlFor="contact-email" className="block text-xs font-semibold text-[#4b5058]">
                   Email address
                 </label>
                 <input
@@ -155,14 +160,14 @@ export function ContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b0f14] px-3.5 py-2.5 text-sm text-[#edeae4] placeholder:text-[#6e7785] focus:border-amber-400 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[#cfc8ba] bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#17191c] placeholder:text-[#767b84] focus:border-[#c25922] focus:outline-none"
                 />
-                {errors.email && <p className="mt-1 text-xs text-amber-400">{errors.email}</p>}
+                {errors.email && <p className="mt-1 text-xs text-[#c25922]">{errors.email}</p>}
               </div>
             </div>
 
             <div>
-              <label htmlFor="contact-subject" className="block text-xs font-medium text-[#a1a8b3]">
+              <label htmlFor="contact-subject" className="block text-xs font-semibold text-[#4b5058]">
                 Subject
               </label>
               <input
@@ -170,12 +175,12 @@ export function ContactSection() {
                 type="text"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b0f14] px-3.5 py-2.5 text-sm text-[#edeae4] focus:border-amber-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#cfc8ba] bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#17191c] focus:border-[#c25922] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="contact-message" className="block text-xs font-medium text-[#a1a8b3]">
+              <label htmlFor="contact-message" className="block text-xs font-semibold text-[#4b5058]">
                 Message
               </label>
               <textarea
@@ -184,23 +189,23 @@ export function ContactSection() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write a short note..."
-                className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b0f14] px-3.5 py-2.5 text-sm text-[#edeae4] placeholder:text-[#6e7785] focus:border-amber-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#cfc8ba] bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#17191c] placeholder:text-[#767b84] focus:border-[#c25922] focus:outline-none"
               />
-              {errors.message && <p className="mt-1 text-xs text-amber-400">{errors.message}</p>}
+              {errors.message && <p className="mt-1 text-xs text-[#c25922]">{errors.message}</p>}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#e07a38] px-5 py-2.5 text-sm font-semibold text-[#0b0f14] transition hover:bg-[#ea8c4f] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#c25922] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#a94b1a] disabled:opacity-60"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 {status === 'submitting' ? 'Sending...' : 'Send message'}
               </button>
 
               {status === 'sent' && (
-                <span className="inline-flex items-center gap-1.5 text-xs text-teal-300" role="status">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0f766e]" role="status">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   Ready — email client opened.
                 </span>

@@ -163,9 +163,9 @@ function LabWorkbench({ selectedId, onSelect, reducedMotion }: ElectronicsLabSce
     <>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.14, 0]} receiveShadow>
         <planeGeometry args={[12, 10]} />
-        <meshStandardMaterial color="#090f1a" roughness={0.85} metalness={0.2} />
+        <meshStandardMaterial color="#e8e4dc" roughness={0.9} metalness={0.05} />
       </mesh>
-      <gridHelper args={[10, 20, '#164e63', '#0f172a']} position={[0, -0.13, 0]} />
+      <gridHelper args={[10, 20, '#b5ad9d', '#d8d2c7']} position={[0, -0.13, 0]} />
 
       {LAB_COMPONENTS.map((item) => (
         <LabComponentMesh
@@ -226,10 +226,10 @@ export function ElectronicsLabScene(props: ElectronicsLabSceneProps) {
         gl={{ antialias: true }}
         aria-label="Interactive 3D electronics laboratory workbench"
       >
-        <color attach="background" args={['#070b12']} />
-        <ambientLight intensity={0.65} />
-        <directionalLight position={[4, 6, 3]} intensity={1.3} color="#e2e8f0" />
-        <pointLight position={[-3, 3, 2]} intensity={1.2} color="#22d3ee" />
+        <color attach="background" args={['#f2efe9']} />
+        <ambientLight intensity={1.0} />
+        <directionalLight position={[4, 6, 3]} intensity={1.6} color="#ffffff" />
+        <pointLight position={[-3, 3, 2]} intensity={0.8} color="#0d9488" />
         <Suspense fallback={null}>
           <LabWorkbench {...props} />
         </Suspense>

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg-bench: #0b0f14;
-  --bg-card: #111720;
-  --bg-elevated: #17202c;
-  --border-hairline: rgba(237, 234, 228, 0.11);
-  --border-strong: rgba(237, 234, 228, 0.24);
-  --accent-copper: #e07a38;
-  --accent-teal: #2dd4bf;
-  --ink-primary: #edeae4;
-  --ink-secondary: #a1a8b3;
-  --ink-muted: #6e7785;
+  --bg-paper: #faf8f5;
+  --bg-card: #ffffff;
+  --bg-inset: #f2efe9;
+  --border-hairline: #e5e0d6;
+  --border-strong: #cfc8ba;
+  --accent-copper: #c25922;
+  --accent-teal: #0d9488;
+  --ink-primary: #17191c;
+  --ink-secondary: #4b5058;
+  --ink-muted: #767b84;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -19,7 +19,7 @@
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: var(--bg-bench);
+  background-color: var(--bg-paper);
   color: var(--ink-primary);
 }
 
@@ -35,20 +35,22 @@ html {
   font-family: var(--font-mono);
 }
 
-/* Subtle drafting-paper dot grid */
+/* Subtle architectural drafting grid */
 .lab-grid-bg {
-  background-image: radial-gradient(rgba(237, 234, 228, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(23, 25, 28, 0.065) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .lab-panel {
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(23, 25, 28, 0.04), 0 8px 24px -16px rgba(23, 25, 28, 0.08);
 }
 
 .lab-panel-active {
-  background-color: var(--bg-elevated);
-  border-color: rgba(224, 122, 56, 0.55);
+  background-color: var(--bg-card);
+  border-color: rgba(194, 89, 34, 0.45);
+  box-shadow: 0 4px 20px -8px rgba(194, 89, 34, 0.14);
 }
 
 ::-webkit-scrollbar {
@@ -56,14 +58,14 @@ html {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f14;
+  background: #f2efe9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232c38;
+  background: #cfc8ba;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334052;
+  background: #b5ad9d;
 }
 
 @media (prefers-reduced-motion: reduce) {
