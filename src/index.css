@@ -1,72 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --bg-graphite: #070b12;
-  --bg-navy: #0c1322;
-  --bg-surface: #111b2e;
-  --bg-elevated: #16233b;
-  --border-subtle: rgba(56, 189, 248, 0.14);
-  --border-active: rgba(34, 211, 238, 0.45);
-  --cyan-electric: #22d3ee;
-  --green-signal: #10b981;
-  --amber-telemetry: #f59e0b;
-  --ink-primary: #f1f5f9;
-  --ink-secondary: #94a3b8;
-  --ink-muted: #64748b;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --bg-bench: #0b0f14;
+  --bg-card: #111720;
+  --bg-elevated: #17202c;
+  --border-hairline: rgba(237, 234, 228, 0.11);
+  --border-strong: rgba(237, 234, 228, 0.24);
+  --accent-copper: #e07a38;
+  --accent-teal: #2dd4bf;
+  --ink-primary: #edeae4;
+  --ink-secondary: #a1a8b3;
+  --ink-muted: #6e7785;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: var(--bg-graphite);
+  background-color: var(--bg-bench);
   color: var(--ink-primary);
 }
 
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
 .font-display {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
 }
 
 .font-mono-tech {
   font-family: var(--font-mono);
 }
 
+/* Subtle drafting-paper dot grid */
 .lab-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
-    linear-gradient(to right, rgba(34, 211, 238, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.09) 1px, transparent 1px);
-  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+  background-image: radial-gradient(rgba(237, 234, 228, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .lab-panel {
-  background: linear-gradient(160deg, rgba(17, 27, 46, 0.92), rgba(10, 16, 29, 0.94));
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(148, 163, 184, 0.06);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
 }
 
 .lab-panel-active {
-  border-color: var(--border-active);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.16), 0 20px 50px -20px rgba(34, 211, 238, 0.16);
+  background-color: var(--bg-elevated);
+  border-color: rgba(224, 122, 56, 0.55);
 }
 
-/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070b12;
+  background: #0b0f14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #232c38;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #334052;
 }
 
 @media (prefers-reduced-motion: reduce) {

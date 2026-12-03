@@ -25,7 +25,7 @@ export function validateContactForm(name: string, email: string, message: string
 export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('Engineering Collaboration');
+  const [subject, setSubject] = useState('Internship / Engineering Inquiry');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'sent'>('idle');
@@ -59,83 +59,56 @@ export function ContactSection() {
     }
 
     const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-      `[E-CORE] ${subject} — from ${name}`
+      `${subject} — from ${name}`
     )}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
     window.location.href = mailtoHref;
     setStatus('sent');
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden py-16 lg:py-24">
-      {/* Animated Circuit SVG Backdrop */}
-      <svg
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
-        viewBox="0 0 1200 500"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 120 H260 L320 180 H640 L700 120 H1200"
-          stroke="#22d3ee"
-          strokeWidth="1.5"
-          strokeDasharray="8 6"
-        />
-        <path
-          d="M0 360 H380 L430 300 H840 L900 360 H1200"
-          stroke="#10b981"
-          strokeWidth="1.5"
-          strokeDasharray="6 6"
-        />
-        <circle cx="320" cy="180" r="4" fill="#22d3ee" />
-        <circle cx="700" cy="120" r="4" fill="#22d3ee" />
-        <circle cx="430" cy="300" r="4" fill="#10b981" />
-        <circle cx="900" cy="360" r="4" fill="#10b981" />
-      </svg>
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-10">
-          <p className="font-mono-tech text-xs uppercase tracking-widest text-cyan-400">
-            08 // PROFESSIONAL CONNECTION
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold text-slate-50 sm:text-4xl">
-            LET&apos;S ENGINEER WHAT COMES NEXT.
+    <section id="contact" className="py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-10 max-w-2xl">
+          <p className="font-mono-tech text-xs text-amber-300">Contact</p>
+          <h2 className="mt-2 font-serif-display text-3xl text-[#edeae4] sm:text-4xl">
+            Let&apos;s connect.
           </h2>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lab-panel flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+          <div className="lab-panel flex flex-col justify-between rounded-xl p-6 lg:col-span-5">
             <div className="space-y-5">
-              <p className="text-sm leading-relaxed text-slate-300">
-                Open to Electrical &amp; Computer Engineering internships, embedded systems &amp; IoT collaborations, and Python full-stack / data engineering roles.
+              <p className="text-sm leading-relaxed text-[#a1a8b3]">
+                I&apos;m open to ECE, embedded systems, IoT, and Python internships or project collaborations. Feel free to reach out directly.
               </p>
 
-              <div className="space-y-3 text-sm">
+              <div className="space-y-2.5 text-sm">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-slate-200 hover:border-cyan-400/40 hover:text-cyan-300"
+                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0b0f14] p-3 text-[#edeae4] hover:border-amber-500/50"
                 >
-                  <Mail className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#e07a38]" aria-hidden="true" />
                   <span>{PROFILE.email}</span>
                 </a>
                 <a
                   href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                  className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-slate-200 hover:border-cyan-400/40 hover:text-cyan-300"
+                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0b0f14] p-3 text-[#edeae4] hover:border-amber-500/50"
                 >
-                  <Phone className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-teal-400" aria-hidden="true" />
                   <span>{PROFILE.phone}</span>
                 </a>
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-slate-200 hover:border-cyan-400/40 hover:text-cyan-300"
+                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0b0f14] p-3 text-[#edeae4] hover:border-amber-500/50"
                 >
-                  <Github className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                  <Github className="h-4 w-4 text-[#a1a8b3]" aria-hidden="true" />
                   <span>github.com/{PROFILE.githubHandle}</span>
                 </a>
-                <div className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-slate-300">
-                  <Linkedin className="h-4 w-4 text-amber-400" aria-hidden="true" />
-                  <span>LinkedIn: {PROFILE.fullName} (ECE, Anna University)</span>
+                <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0b0f14] p-3 text-[#a1a8b3]">
+                  <Linkedin className="h-4 w-4 text-[#a1a8b3]" aria-hidden="true" />
+                  <span>LinkedIn: {PROFILE.fullName}</span>
                 </div>
               </div>
             </div>
@@ -144,7 +117,7 @@ export function ContactSection() {
               href={PROFILE.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg border border-cyan-400/40 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-200 hover:bg-cyan-500/20"
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-[#edeae4] hover:border-amber-500/60 hover:text-amber-300"
             >
               <FileDown className="h-4 w-4" aria-hidden="true" />
               Download Resume (PDF)
@@ -154,42 +127,42 @@ export function ContactSection() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="lab-panel lab-panel-active space-y-4 rounded-2xl p-6 lg:col-span-7"
+            className="lab-panel space-y-4 rounded-xl p-6 lg:col-span-7"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="contact-name" className="block font-mono-tech text-xs text-slate-300">
-                  Full Name
+                <label htmlFor="contact-name" className="block text-xs font-medium text-[#a1a8b3]">
+                  Your name
                 </label>
                 <input
                   id="contact-name"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Dr. / Eng. Name"
-                  className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                  placeholder="Rajeshwari M"
+                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b0f14] px-3.5 py-2.5 text-sm text-[#edeae4] placeholder:text-[#6e7785] focus:border-amber-400 focus:outline-none"
                 />
                 {errors.name && <p className="mt-1 text-xs text-amber-400">{errors.name}</p>}
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block font-mono-tech text-xs text-slate-300">
-                  Email Address
+                <label htmlFor="contact-email" className="block text-xs font-medium text-[#a1a8b3]">
+                  Email address
                 </label>
                 <input
                   id="contact-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@domain.com"
-                  className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                  placeholder="you@example.com"
+                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b0f14] px-3.5 py-2.5 text-sm text-[#edeae4] placeholder:text-[#6e7785] focus:border-amber-400 focus:outline-none"
                 />
                 {errors.email && <p className="mt-1 text-xs text-amber-400">{errors.email}</p>}
               </div>
             </div>
 
             <div>
-              <label htmlFor="contact-subject" className="block font-mono-tech text-xs text-slate-300">
+              <label htmlFor="contact-subject" className="block text-xs font-medium text-[#a1a8b3]">
                 Subject
               </label>
               <input
@@ -197,21 +170,21 @@ export function ContactSection() {
                 type="text"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b0f14] px-3.5 py-2.5 text-sm text-[#edeae4] focus:border-amber-400 focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="contact-message" className="block font-mono-tech text-xs text-slate-300">
-                Technical Inquiry / Message
+              <label htmlFor="contact-message" className="block text-xs font-medium text-[#a1a8b3]">
+                Message
               </label>
               <textarea
                 id="contact-message"
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Share project details, internship opportunities, or technical questions..."
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                placeholder="Write a short note..."
+                className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b0f14] px-3.5 py-2.5 text-sm text-[#edeae4] placeholder:text-[#6e7785] focus:border-amber-400 focus:outline-none"
               />
               {errors.message && <p className="mt-1 text-xs text-amber-400">{errors.message}</p>}
             </div>
@@ -220,16 +193,16 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#e07a38] px-5 py-2.5 text-sm font-semibold text-[#0b0f14] transition hover:bg-[#ea8c4f] disabled:opacity-60"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                {status === 'submitting' ? 'Transmitting...' : 'Transmit Message'}
+                {status === 'submitting' ? 'Sending...' : 'Send message'}
               </button>
 
               {status === 'sent' && (
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-emerald-300" role="status">
+                <span className="inline-flex items-center gap-1.5 text-xs text-teal-300" role="status">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  Signal ready — email client / relay triggered.
+                  Ready — email client opened.
                 </span>
               )}
             </div>

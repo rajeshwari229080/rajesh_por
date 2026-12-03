@@ -1,6 +1,6 @@
 import { Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Html } from '@react-three/drei';
+import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 import { StaticSchematicFallback, WebGLErrorBoundary, useWebGLSupport } from './WebGLErrorBoundary';
 
@@ -174,12 +174,6 @@ function ProcessorCore({ reducedMotion }: { reducedMotion: boolean }) {
         </bufferGeometry>
         <pointsMaterial size={0.04} color="#22d3ee" transparent opacity={0.75} sizeAttenuation />
       </points>
-
-      <Html position={[0, 0.45, 0]} center distanceFactor={8} className="pointer-events-none select-none">
-        <div className="rounded border border-cyan-400/40 bg-[#070b12]/85 px-2 py-0.5 font-mono-tech text-[10px] tracking-widest text-cyan-300 backdrop-blur">
-          E-CORE // SILICON DIE
-        </div>
-      </Html>
     </group>
   );
 }

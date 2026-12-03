@@ -23,7 +23,7 @@ export interface ProfileInfo {
 export const PROFILE: ProfileInfo = {
   fullName: 'Rajeshwari M',
   shortName: 'RM',
-  discipline: 'Electrical & Computer Engineering',
+  discipline: 'Electronics & Communication Engineering',
   degree: 'B.E. in Electrical & Communication Engineering (ECE)',
   university: 'Anna University, Tiruchirappalli',
   graduationYear: '2029',
@@ -36,9 +36,9 @@ export const PROFILE: ProfileInfo = {
   linkedinHandle: 'linkedin.com/in/rajeshwari-m',
   resumePath: './RW resume.pdf',
   photoPath: './R photo.jpg',
-  heroTitle: 'ENGINEERING THE CONNECTION BETWEEN ELECTRICITY AND INTELLIGENCE.',
+  heroTitle: 'I build embedded hardware, test circuits, and write Python.',
   heroSubtitle:
-    'Exploring electrical systems, computer engineering, embedded intelligence, and next-generation technologies.',
-  statusLabel: 'LAB TELEMETRY · ECE WORKSTATION ONLINE',
-  bio: 'Results-driven ECE student with strong foundations in electronics, communication systems, embedded C programming, IoT sensor integration, MATLAB & Proteus simulation, and Python Full-Stack & Data Analytics.',
+    "I'm Rajeshwari M, an ECE student at Anna University, Tiruchirappalli. My work sits between microcontroller firmware, Proteus circuit simulation, IoT sensors, and Python data tools.",
+  statusLabel: 'Open to ECE & Embedded internships',
+  bio: 'Results-driven ECE student with strong skills in electronics, communication systems, embedded C programming, IoT, microcontrollers, and MATLAB simulations.',
 };

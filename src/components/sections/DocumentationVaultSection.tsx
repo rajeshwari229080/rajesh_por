@@ -20,28 +20,26 @@ export function DocumentationVaultSection() {
   }, [query, folderFilter]);
 
   return (
-    <section id="documentation" className="border-b border-cyan-500/15 py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <section id="documentation" className="border-b border-white/10 py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech text-xs uppercase tracking-widest text-cyan-400">
-              07 // ENGINEERING DOCUMENTATION &amp; CREDENTIAL VAULT
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-slate-50 sm:text-3xl">
-              Verified Records &amp; Technical Certificates ({filtered.length} of {CREDENTIALS.length})
+            <p className="font-mono-tech text-xs text-amber-300">Verified documents</p>
+            <h2 className="mt-2 font-serif-display text-3xl text-[#edeae4] sm:text-4xl">
+              Certificates &amp; offer letters ({filtered.length} of {CREDENTIALS.length})
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#6e7785]" aria-hidden="true" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Datheon, EWB, GUVI, ML..."
+                placeholder="Filter by Datheon, EWB, GUVI..."
                 aria-label="Search verified credentials"
-                className="rounded-lg border border-slate-700 bg-slate-900/90 py-2 pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="rounded-lg border border-white/15 bg-[#111720] py-2 pl-9 pr-3 text-xs text-[#edeae4] placeholder:text-[#6e7785] focus:border-amber-400 focus:outline-none"
               />
             </div>
 
@@ -57,10 +55,10 @@ export function DocumentationVaultSection() {
                 type="button"
                 onClick={() => setFolderFilter(btn.id)}
                 aria-pressed={folderFilter === btn.id}
-                className={`rounded-lg px-3 py-2 font-mono-tech text-xs transition ${
+                className={`rounded-md px-3 py-2 text-xs font-medium transition ${
                   folderFilter === btn.id
-                    ? 'bg-cyan-400 font-semibold text-slate-950'
-                    : 'border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-cyan-400/40'
+                    ? 'bg-[#e07a38] text-[#0b0f14]'
+                    : 'border border-white/10 text-[#a1a8b3] hover:border-white/30 hover:text-[#edeae4]'
                 }`}
               >
                 {btn.label}
@@ -70,29 +68,31 @@ export function DocumentationVaultSection() {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="lab-panel rounded-xl p-8 text-center text-sm text-slate-400">
-            No matching verified records found for "{query}".
+          <div className="lab-panel rounded-xl p-8 text-center text-sm text-[#a1a8b3]">
+            No matching documents found for "{query}".
           </div>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-[#111720]">
             {filtered.map((item) => (
               <a
                 key={item.id}
                 href={encodeURI(item.path)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lab-panel group flex items-start justify-between gap-3 rounded-xl p-4 transition hover:border-cyan-400/45"
+                className="group flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-[#17202c]"
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase text-cyan-300">
-                    <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{item.ext} · {item.issuer}</span>
+                <div className="flex min-w-0 items-center gap-3">
+                  <FileText className="h-4 w-4 shrink-0 text-[#6e7785] group-hover:text-[#e07a38]" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-medium text-[#edeae4] group-hover:text-amber-200">
+                      {item.title}
+                    </div>
+                    <div className="font-mono-tech text-[11px] text-[#6e7785]">
+                      {item.issuer} · {item.ext.toUpperCase()}
+                    </div>
                   </div>
-                  <h3 className="mt-1.5 line-clamp-2 text-sm font-semibold text-slate-100 group-hover:text-cyan-200">
-                    {item.title}
-                  </h3>
                 </div>
-                <ExternalLink className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-cyan-300" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 shrink-0 text-[#6e7785] group-hover:text-[#edeae4]" aria-hidden="true" />
               </a>
             ))}
           </div>

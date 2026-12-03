@@ -23,12 +23,12 @@ export function App() {
   }, []);
 
   return (
-    <div className="lab-grid-bg min-h-screen bg-[#070b12] text-slate-100">
+    <div className="lab-grid-bg min-h-screen bg-[#0b0f14] text-[#edeae4]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#e07a38] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0b0f14]"
       >
-        Skip to main laboratory content
+        Skip to content
       </a>
 
       <Navbar />
@@ -47,14 +47,10 @@ export function App() {
         <ContactSection />
       </main>
 
-      <footer className="border-t border-cyan-500/15 bg-[#05080f] py-8 text-center">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="font-mono-tech text-xs tracking-wider text-cyan-300">
-            FROM ELECTRICAL SIGNALS TO INTELLIGENT SYSTEMS — ENGINEERING THE FUTURE.
-          </p>
-          <p className="mt-2 text-xs text-slate-500">
-            E-CORE Digital Engineering Laboratory · {PROFILE.fullName} · {PROFILE.university}
-          </p>
+      <footer className="border-t border-white/10 bg-[#080b0f] py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[#6e7785] sm:flex-row sm:px-6">
+          <span>{PROFILE.fullName} · {PROFILE.university}</span>
+          <span>{PROFILE.location}</span>
         </div>
       </footer>
     </div>
