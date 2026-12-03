@@ -130,7 +130,7 @@ function LabComponentMesh({
       {renderShape()}
       {isSelected && (
         <Html position={[0, 0.55, 0]} center distanceFactor={9} className="pointer-events-none select-none">
-          <div className="whitespace-nowrap rounded border border-cyan-400/50 bg-[#070b12]/90 px-2 py-0.5 font-mono-tech text-[10px] text-cyan-200 shadow-lg">
+          <div className="whitespace-nowrap rounded border border-[#cfc8ba] bg-white/95 px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#17191c] shadow-sm">
             {item.name}
           </div>
         </Html>
